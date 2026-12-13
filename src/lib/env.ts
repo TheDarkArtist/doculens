@@ -11,7 +11,7 @@ const envSchema = z.object({
   S3_FORCE_PATH_STYLE: z
     .string()
     .transform((v) => v === 'true')
-    .default('false'),
+    .prefault('false'),
 
   SUPABASE_URL: z.string().optional(),
   SUPABASE_SERVICE_KEY: z.string().optional(),
