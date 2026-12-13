@@ -26,6 +26,7 @@ const envSchema = z.object({
   OIDC_CLIENT_ID: z.string().optional(),
   OIDC_KID: z.string().optional(),
   OIDC_PRIVATE_JWK: z.string().optional(),
+  OIDC_DPOP_PRIVATE_JWK: z.string().optional(),
   OIDC_COOKIE_SECRET: z.string().min(32).optional(),
   APP_ORIGIN: z.string().url().optional(),
   // D9: how machine callers authenticate. off = dl_ keys only, dual = keys and identity tokens, identity = identity tokens only. Anything else fails startup.

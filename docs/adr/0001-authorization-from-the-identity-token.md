@@ -8,7 +8,7 @@ this is the first. It supersedes the earlier local rules: roles in `users.role`,
 ## Decision
 
 1. **Identity is the only authority (D1, D3).** Sign-in verifies the access token locally (`verifyAccessToken`, issuer and audience = this client id),
-   reads the `authz.tenant` codes (`src/lib/authz-claim.ts`, a local copy of identity-sdk 2.1.0 `canTenant`, byte-identical fixture test) and stores
+   reads the `authz.tenant` codes (`src/lib/authz-claim.ts`, over the identity SDK's `canTenant`) and stores
    only doculens's codes plus `tid`, `sub`, `sid` in the sealed `doculens_session` cookie. Absent or malformed claim = no codes = no session.
 2. **Codes are tenant-level** (`docs/doculens.identity-manifest.json`): `doculens.document.read` (every signed-in session needs it), `.review`
    (former "not viewer"), `doculens.admin` (former "admin"). Roles viewer, reviewer, admin are manifest roles bound by identity. Registering the manifest is Kush-only.

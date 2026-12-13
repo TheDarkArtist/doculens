@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { eq } from 'drizzle-orm'
 import { verifyAccessToken } from '@tdacorp/identity-sdk'
-import { createRelyingParty, type LoginSuccess, type ClientKey } from '@tdacorp/identity-sdk/rp'
+import { createRelyingParty, importDpopKeyPair, type LoginSuccess, type ClientKey } from '@tdacorp/identity-sdk/rp'
 import { createAuthRoutes, type AuthRoutes } from '@tdacorp/identity-sdk/rp/next'
 import { db } from '@/db'
 import { tenants } from '@/db/schema/tenants'
@@ -19,7 +19,7 @@ function required<T>(value: T | undefined, name: string): T {
 }
 
 // Built per request so env is read at request time (the SDK caches discovery internally).
-export function authRoutes(): AuthRoutes {
+export async function authRoutes(): Promise<AuthRoutes> {
   const origin = required(env.APP_ORIGIN, 'APP_ORIGIN').replace(/\/+$/, '')
   const rp = createRelyingParty({
     issuer: required(env.OIDC_ISSUER, 'OIDC_ISSUER').replace(/\/+$/, ''),
@@ -29,6 +29,8 @@ export function authRoutes(): AuthRoutes {
       kid: required(env.OIDC_KID, 'OIDC_KID'),
       privateKey: JSON.parse(required(env.OIDC_PRIVATE_JWK, 'OIDC_PRIVATE_JWK')) as ClientKey['privateKey'],
     },
+    // Identity requires DPoP from clients that hold codes. One configured key, so any instance can finish a sign-in another started.
+    dpop: await importDpopKeyPair(JSON.parse(required(env.OIDC_DPOP_PRIVATE_JWK, 'OIDC_DPOP_PRIVATE_JWK'))),
   })
   return createAuthRoutes({
     rp,

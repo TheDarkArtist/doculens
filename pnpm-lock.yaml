@@ -59,8 +59,8 @@ importers:
         specifier: ^1.1.0
         version: 1.2.8(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tdacorp/identity-sdk':
-        specifier: 2.0.0
-        version: 2.0.0
+        specifier: 3.3.0
+        version: 3.3.0
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
@@ -2518,12 +2518,12 @@ packages:
   '@tailwindcss/postcss@4.2.2':
     resolution: {integrity: sha512-n4goKQbW8RVXIbNKRB/45LzyUqN451deQK0nzIeauVEqjlI49slUlgKYJM2QyUzap/PcpnS7kzSUmPb1sCRvYQ==}
 
-  '@tdacorp/identity-sdk@2.0.0':
-    resolution: {integrity: sha512-l/zUu3rfPgew+qGxMi3lEV59I6pj/zE2YM7nnqqyE/Amg5rZxOEtDFYzG68cFjEsJeqXJNbJ5UEa1eilVMxRhQ==}
+  '@tdacorp/identity-sdk@3.3.0':
+    resolution: {integrity: sha512-ucgpTGU0tEavFuReuH39OIbCDnFTJKHYgp+VFaREwsKc+P1ggTy7sp9dK46LYF3HGe0wwEEgBUILAkyE7mMgeg==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
-      hono: ^4.13.7
+      hono: ^4.13.19
     peerDependenciesMeta:
       hono:
         optional: true
@@ -7609,7 +7609,7 @@ snapshots:
       postcss: 8.5.23
       tailwindcss: 4.2.2
 
-  '@tdacorp/identity-sdk@2.0.0':
+  '@tdacorp/identity-sdk@3.3.0':
     dependencies:
       jose: 6.2.13
 
