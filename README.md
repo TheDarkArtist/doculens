@@ -56,14 +56,6 @@ pnpm inngest:dev  # Terminal 2: Inngest dev server
 # Open http://localhost:3000
 ```
 
-## Demo Credentials
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@tdacorp.demo | demo1234 |
-| Reviewer | reviewer@tdacorp.demo | demo1234 |
-| Viewer | viewer@tdacorp.demo | demo1234 |
-
 ## Documentation
 
 - [PRD](docs/PRD.md) — Full product requirements
