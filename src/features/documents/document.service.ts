@@ -51,13 +51,14 @@ export async function createDocument(
       },
     })
 
-    if (env.PRISM_ENDPOINT && env.PRISM_SECRET_KEY && mayTrackAnalytics(requestHeaders)) {
+    const { PRISM_ENDPOINT: endpoint, PRISM_SECRET_KEY: secretKey } = env
+    if (endpoint && secretKey && mayTrackAnalytics(requestHeaders)) {
       // after(): runs post-response, so a slow Prism cannot delay or fail the upload.
       after(async () => {
         try {
           const sent = await sendServerEvent({
-            endpoint: env.PRISM_ENDPOINT,
-            secretKey: env.PRISM_SECRET_KEY,
+            endpoint,
+            secretKey,
             anchor: { kind: 'userId', value: actor.id },
             name: 'document_uploaded',
           })
