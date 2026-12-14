@@ -31,7 +31,8 @@ export async function POST(req: NextRequest) {
   const result = await documentService.createDocument(
     authResult.tenantId,
     authResult.actor,
-    parsed.data
+    parsed.data,
+    req.headers
   )
 
   if (!result.success) {
