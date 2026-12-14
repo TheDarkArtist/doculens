@@ -18,6 +18,8 @@ const s3 = !isSupabase
         secretAccessKey: env.S3_SECRET_KEY,
       },
       forcePathStyle: env.S3_FORCE_PATH_STYLE,
+      // Otherwise a presigned PUT carries the checksum of an empty body.
+      requestChecksumCalculation: 'WHEN_REQUIRED',
     })
   : null
 
