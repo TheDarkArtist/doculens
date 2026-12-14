@@ -39,6 +39,10 @@ const envSchema = z.object({
 
   INNGEST_EVENT_KEY: z.string().optional(),
   INNGEST_SIGNING_KEY: z.string().optional(),
+
+  // Prism analytics; unset means no events are sent
+  PRISM_ENDPOINT: z.string().url().optional(),
+  PRISM_SECRET_KEY: z.string().optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

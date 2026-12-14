@@ -28,6 +28,7 @@
     "@radix-ui/react-tabs": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.0",
     "@tdacorp/identity-sdk": "3.3.0",
+    "@tdacorp/prism-sdk": "file:vendor/tdacorp-prism-sdk-0.1.1.tgz",
     "bcryptjs": "^2.4.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",

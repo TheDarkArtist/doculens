@@ -11,6 +11,9 @@ const session = () => ({
 })
 const authUrl = new URL('./auth.ts', import.meta.url).href
 mock.module(authUrl, { namedExports: { auth: async () => session() } })
+mock.module(new URL('../features/documents/document.service.ts', import.meta.url).href, {
+  namedExports: { generateUploadUrl: async () => ({ success: true, data: {} }) },
+})
 
 const req = (url: string, init?: RequestInit) => new Request(`http://x${url}`, init) as never
 const routes = async (p: string) => import(new URL(`../app/api/v1/${p}/route.ts`, import.meta.url).href)

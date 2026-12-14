@@ -2,6 +2,8 @@ import { v4 as uuid } from 'uuid'
 import { getPresignedUploadUrl } from '@/lib/storage'
 import { ok, err, type Result } from '@/lib/result'
 import { inngest } from '@/inngest/client'
+import { sendServerEvent } from '@tdacorp/prism-sdk/server'
+import { env } from '@/lib/env'
 import * as documentRepo from './document.repository'
 import { createAuditLog } from '@/features/audit/audit.repository'
 import type { Actor } from '@/lib/auth'
@@ -45,6 +47,16 @@ export async function createDocument(
         fileSize: input.fileSize,
       },
     })
+
+    if (env.PRISM_ENDPOINT && env.PRISM_SECRET_KEY) {
+      const sent = await sendServerEvent({
+        endpoint: env.PRISM_ENDPOINT,
+        secretKey: env.PRISM_SECRET_KEY,
+        anchor: { kind: 'userId', value: actor.id },
+        name: 'document_uploaded',
+      })
+      if (!sent.ok) console.error('[prism] document_uploaded not sent:', sent.error)
+    }
 
     try {
       await inngest.send({
